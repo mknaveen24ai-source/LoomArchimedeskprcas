@@ -72,13 +72,12 @@ function drawCistern(ctx, cistern) {
 
 function drawPhaseBarrier(ctx, barrier, elapsed) {
   const status = getBarrierStatus(barrier);
-  const meta = status.meta;
   const cx = barrier.x + barrier.width / 2;
   const cy = barrier.y + barrier.height / 2;
 
   ctx.save();
   // Glow halo
-  ctx.shadowColor = meta.color;
+  ctx.shadowColor = status.color;
   ctx.shadowBlur = barrier.warningSoon && Math.floor(elapsed * 10) % 2 === 0 ? 18 : 11;
 
   if (barrier.currentPhase === "red") {
@@ -129,7 +128,7 @@ function drawPhaseBarrier(ctx, barrier, elapsed) {
   ctx.arc(dialX, dialY, 9, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.strokeStyle = meta.color;
+  ctx.strokeStyle = status.color;
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.arc(
@@ -141,10 +140,10 @@ function drawPhaseBarrier(ctx, barrier, elapsed) {
   );
   ctx.stroke();
 
-  ctx.fillStyle = meta.color;
+  ctx.fillStyle = status.color;
   ctx.font = "700 10px Trebuchet MS, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText(meta.shortLabel, cx, barrier.y + barrier.height + 13);
+  ctx.fillText(status.label, cx, barrier.y + barrier.height + 13);
   ctx.restore();
 }
 

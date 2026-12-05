@@ -28,8 +28,8 @@ export function stepGameState(state, rawDt) {
   state.elapsed += dt;
 
   // 1. Cycle Red -> Amber -> Cyan phase barriers
-  const phaseChanged = updateBarriers(state.barriers, dt);
-  if (phaseChanged) {
+  const transitions = updateBarriers(state, dt);
+  if (transitions.length > 0) {
     events.push("phase_shift");
   }
 

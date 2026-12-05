@@ -1,4 +1,5 @@
 import { GAME_STATUS, MAX_INTEGRITY, WEFT_RAIL_Y } from "./constants.js";
+import { initBarriers } from "./barriers.js";
 
 /**
  * Creates a fresh custom state object for a level configuration.
@@ -8,7 +9,7 @@ export function createGameState(levelConfig, options = {}) {
   const activeNodeIndex = levelConfig.initialNodeIndex ?? 0;
   const startNode = levelConfig.screwNodes[activeNodeIndex];
 
-  return {
+  const state = {
     level: levelConfig.id,
     levelTitle: levelConfig.title,
     levelSubtitle: levelConfig.subtitle,
@@ -74,6 +75,8 @@ export function createGameState(levelConfig, options = {}) {
       levelTimes: options.levelTimes ? { ...options.levelTimes } : {}
     }
   };
+  initBarriers(state);
+  return state;
 }
 
 /**
