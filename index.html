@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loom Archimedes — Tapestry Weaving Loft Puzzle</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <main class="loft-shell">
+    <header class="loft-topbar" aria-label="Game Controls">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">⚙</span>
+        <div>
+          <h1>Loom Archimedes</h1>
+          <p class="subtitle">Shuttle-Weft Screw-Pump Loft Puzzle</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-level-1" class="loft-btn" type="button" title="Jump to Level 1">Level 1</button>
+        <button id="btn-level-2" class="loft-btn" type="button" title="Jump to Level 2">Level 2</button>
+        <button id="btn-mute" class="loft-btn" type="button" aria-pressed="false" title="Toggle Sound (M)">Sound: On</button>
+        <button id="btn-restart" class="loft-btn loft-btn-accent" type="button" title="Instant Restart (R)">Restart (R)</button>
+      </div>
+    </header>
+
+    <section class="stage-wrap" aria-label="Playable Loft Canvas">
+      <canvas id="game-canvas" width="960" height="600" tabindex="0">
+        Your browser does not support the HTML5 Canvas element.
+      </canvas>
+    </section>
+
+    <footer class="loft-footer" aria-label="Control Legend">
+      <span><kbd>W</kbd>/<kbd>S</kbd> or <kbd>↑</kbd>/<kbd>↓</kbd> or <strong>Drag/Wheel</strong>: Rotate Screw-Pump</span>
+      <span><kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd> or <strong>Click Node</strong>: Shuttle-Weft</span>
+      <span><kbd>R</kbd>: Instant Restart</span>
+      <span><kbd>M</kbd>: Mute</span>
+    </footer>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
