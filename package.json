@@ -1,0 +1,17 @@
+{
+  "name": "loom-archimedes-kprcas",
+  "version": "1.0.0",
+  "description": "Shuttle-weft Archimedes rotate-driven 2D HTML5 Canvas action-puzzle set in tapestry weaving lofts.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8080"
+  },
+  "keywords": [
+    "html5-canvas",
+    "action-puzzle",
+    "archimedes-screw",
+    "2d-game"
+  ],
+  "license": "MIT"
+}
